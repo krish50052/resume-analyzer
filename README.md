@@ -338,3 +338,8 @@ Add resume section checks for summary, work experience, education, skills, proje
 ## 15. Resume-Ready Project Description
 
 Built a full-stack AI-powered ATS Resume Analyzer using FastAPI, React, Tailwind CSS, PyMuPDF, scikit-learn, and sentence-transformers. Implemented PDF resume parsing, keyword matching, skill gap detection, semantic similarity scoring, improvement suggestions, responsive UI, and deployment-ready configuration for Render and Vercel.
+
+
+## Browser edition
+
+Run the Vite frontend without VITE_API_BASE_URL to process text PDFs locally with PDF.js and compare terms. The score measures coverage, without semantic embeddings. Set VITE_API_BASE_URL to the FastAPI /api/v1 endpoint to use the original model.

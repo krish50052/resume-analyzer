@@ -9,6 +9,10 @@ const apiClient = axios.create({
 });
 
 export async function analyzeResume({ resumeFile, jobDescription }) {
+  if (!import.meta.env.VITE_API_BASE_URL) {
+    const {compare} = await import('./local.js');
+    return compare(resumeFile, jobDescription);
+  }
   const formData = new FormData();
   formData.append("resume", resumeFile);
   formData.append("job_description", jobDescription);

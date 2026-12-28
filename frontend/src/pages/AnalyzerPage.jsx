@@ -36,7 +36,7 @@ function AnalyzerPage() {
       setResult(analysis);
     } catch (apiError) {
       const message =
-        apiError.response?.data?.detail ||
+        apiError.response?.data?.detail || apiError.message ||
         "Something went wrong while analyzing the resume.";
       setError(message);
     } finally {
@@ -50,15 +50,14 @@ function AnalyzerPage() {
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:px-6 lg:px-8">
           <div className="inline-flex w-fit items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
-            AI Resume Screening
+            Resume skill matching
           </div>
           <div className="max-w-3xl">
             <h1 className="text-3xl font-bold text-slate-950 sm:text-5xl">
               ATS Resume Analyzer
             </h1>
             <p className="mt-4 text-base leading-7 text-slate-600">
-              Compare a resume against a job description using keyword matching,
-              skill detection, and semantic similarity.
+              {import.meta.env.VITE_API_BASE_URL ? "Compare your resume against a job description." : "Check keyword and skill coverage in your browser. Your PDF stays on this device."}
             </p>
           </div>
         </div>
