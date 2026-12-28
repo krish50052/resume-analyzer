@@ -1,10 +1,17 @@
-# ATS Resume Analyzer
+# Resume Analyzer
 
-Complete full-stack ATS Resume Analyzer built with FastAPI, React, Tailwind CSS, PyMuPDF, scikit-learn, and sentence-transformers.
+[Try the analyzer](https://krrish-resume-analyzer.vercel.app/) · [Portfolio](https://krishchoure.vercel.app/)
 
-## 1. What This Project Does
+Compare a text-based PDF with a job description. The results separate matched skills from missing terms, so you can check them against the original job posting.
 
-The app lets a user upload a PDF resume and paste a job description. The backend extracts resume text, detects skills, compares resume content with the job description, calculates an ATS score, and returns improvement suggestions. The frontend displays the score, matched skills, missing skills, detected resume skills, and suggestions in a clean responsive UI.
+## Choose a mode
+
+- **Browser edition** — The public site uses React and PDF.js. The file stays in the browser. The score measures term coverage and cannot predict hiring decisions.
+- **Python API** — When you configure `VITE_API_BASE_URL`, the frontend sends the PDF and job description to that endpoint. FastAPI, PyMuPDF and sentence transformers support semantic matching.
+
+## Run the browser app
+
+From `frontend/`, run `npm ci` and `npm run dev` with no API URL configured. Use `npm run build` for the production bundle.
 
 ## 2. Folder Structure
 
